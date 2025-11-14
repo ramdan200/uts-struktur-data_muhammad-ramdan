@@ -1,0 +1,155 @@
+‎#include <iostream>
+‎#include <cstring>
+‎using namespace std;
+‎
+‎struct date {
+‎    int tgl, bln, thn;
+‎};
+‎
+‎struct stackqueue {
+‎    char nama_brg[30];
+‎    int jumlah;
+‎    struct date tglkedaluarsa;
+‎};
+‎
+‎stackqueue barang[10];
+‎int maxData = 5;
+‎int posisi = 0;
+‎
+‎// Fungsi untuk menampilkan data
+‎void tampilData() {
+‎    cout << "\n=== DAFTAR DATA BARANG ===\n";
+‎    if (posisi == 0) {
+‎        cout << "Belum ada data.\n";
+‎        return;
+‎    }
+‎    for (int i = 0; i < posisi; i++) {
+‎        cout << i + 1 << ". Nama Barang : " << barang[i].nama_brg << endl;
+‎        cout << "   Jumlah     : " << barang[i].jumlah << endl;
+‎        cout << "   Expired    : " << barang[i].tglkedaluarsa.tgl << "/"
+‎             << barang[i].tglkedaluarsa.bln << "/"
+‎             << barang[i].tglkedaluarsa.thn << endl;
+‎    }
+‎}
+‎
+‎// Push/Inqueue Data
+‎void pushData() {
+‎    if (posisi >= maxData) {
+‎        cout << "Data penuh!\n";
+‎        return;
+‎    }
+‎    cout << "\nMasukkan Nama Barang     : ";
+‎    cin.ignore();
+‎    cin.getline(barang[posisi].nama_brg, 30);
+‎    cout << "Masukkan Jumlah Barang   : ";
+‎    cin >> barang[posisi].jumlah;
+‎    cout << "Masukkan Tanggal Expired : ";
+‎    cin >> barang[posisi].tglkedaluarsa.tgl >> barang[posisi].tglkedaluarsa.bln >> barang[posisi].tglkedaluarsa.thn;
+‎    posisi++;
+‎    cout << "Data berhasil ditambahkan.\n";
+‎}
+‎
+‎// POP Data (hapus di posisi TOP-1)
+‎void popData() {
+‎    if (posisi == 0) {
+‎        cout << "Tidak ada data untuk dihapus.\n";
+‎        return;
+‎    }
+‎    posisi--;
+‎    cout << "Data terakhir berhasil dihapus.\n";
+‎}
+‎
+‎// Dequeue Data (hapus di posisi 1)
+‎void dequeueData() {
+‎    if (posisi == 0) {
+‎        cout << "Tidak ada data untuk dihapus.\n";
+‎        return;
+‎    }
+‎    for (int i = 0; i < posisi - 1; i++) {
+‎        barang[i] = barang[i + 1];
+‎    }
+‎    posisi--;
+‎    cout << "Data pertama berhasil dihapus.\n";
+‎}
+‎
+‎// Special Push/Inqueue (tambah di tengah)
+‎void specialPush() {
+‎    if (posisi >= maxData) {
+‎        cout << "Data penuh!\n";
+‎        return;
+‎    }
+‎    int pos;
+‎    cout << "Masukkan posisi penyisipan (1-" << posisi + 1 << "): ";
+‎    cin >> pos;
+‎    if (pos < 1 || pos > posisi + 1) {
+‎        cout << "Posisi tidak valid.\n";
+‎        return;
+‎    }
+‎    for (int i = posisi; i >= pos; i--) {
+‎        barang[i] = barang[i - 1];
+‎    }
+‎    cout << "Masukkan Nama Barang     : ";
+‎    cin.ignore();
+‎    cin.getline(barang[pos - 1].nama_brg, 30);
+‎    cout << "Masukkan Jumlah Barang   : ";
+‎    cin >> barang[pos - 1].jumlah;
+‎    cout << "Masukkan Tanggal Expired : ";
+‎    cin >> barang[pos - 1].tglkedaluarsa.tgl >> barang[pos - 1].tglkedaluarsa.bln >> barang[pos - 1].tglkedaluarsa.thn;
+‎    posisi++;
+‎    cout << "Data berhasil disisipkan di posisi " << pos << ".\n";
+‎}
+‎
+‎// Special POP/Dequeue (hapus di tengah)
+‎void specialPop() {
+‎    if (posisi == 0) {
+‎        cout << "Tidak ada data.\n";
+‎        return;
+‎    }
+‎    int pos;
+‎    cout << "Masukkan posisi data yang akan dihapus (1-" << posisi << "): ";
+‎    cin >> pos;
+‎    if (pos < 1 || pos > posisi) {
+‎        cout << "Posisi tidak valid.\n";
+‎        return;
+‎    }
+‎    for (int i = pos - 1; i < posisi - 1; i++) {
+‎        barang[i] = barang[i + 1];
+‎    }
+‎    posisi--;
+‎    cout << "Data pada posisi " << pos << " berhasil dihapus.\n";
+‎}
+‎
+‎int main() {
+‎    int pilih;
+‎    do {
+‎        cout << "\n==============================\n";
+‎        cout << "IMPLMENTASI STACK dan QUEUE\n";
+‎        cout << "==============================\n";
+‎        cout << "Pilihlah Menu Dibawah ini :\n";
+‎        cout << "1. Push/Inqueue Data     (Di Posisi TOP)\n";
+‎        cout << "2. POP Data              (Di Posisi TOP-1)\n";
+‎        cout << "3. Dequeue Data          (Di Posisi 1)\n";
+‎        cout << "4. Special Push/Inqueue  (Di Posisi tengah/N)\n";
+‎        cout << "5. Special POP/Dequeue   (Di Posisi tengah/N)\n";
+‎        cout << "6. Selesai\n";
+‎        cout << "==============================\n";
+‎        cout << "Pilihan Anda [1-6] : ";
+‎        cin >> pilih;
+‎
+‎        switch (pilih) {
+‎            case 1: pushData(); break;
+‎            case 2: popData(); break;
+‎            case 3: dequeueData(); break;
+‎            case 4: specialPush(); break;
+‎            case 5: specialPop(); break;
+‎            case 6: cout << "Program selesai.\n"; break;
+‎            default: cout << "Pilihan tidak valid.\n";
+‎        }
+‎
+‎        tampilData();
+‎
+‎    } while (pilih != 6);
+‎
+‎    return 0;
+‎}
+‎
